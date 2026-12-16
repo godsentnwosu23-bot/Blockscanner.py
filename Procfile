@@ -1,1 +1,1 @@
-worker: python blockscanner.py
+worker: python Blockscanner.py
