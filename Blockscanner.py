@@ -5,7 +5,7 @@ import time
 RPC_URL ="https://eth.publicnode.com"
 POLL_INTERVAL = 2
 
-def get_latest_block():
+ def get_latest_block():
     payload = json.dumps({
         "jsonrpc": "2.0",
         "method": "eth_blockNumber",
@@ -13,12 +13,18 @@ def get_latest_block():
         "id": 1
     }).encode('utf-8')
     try:
-        req = urllib.request.Request(RPC_URL, data=payload)
-        with urllib.request.urlopen(req, timeout=10) as res:
+        req = urllib.request.Request(
+            RPC_URL,
+            data=payload,
+            timeout=30,
+            headers={'Content-Type': 'application/json'}
+        )
+        with urllib.request.urlopen(req) as res:
             return int(json.loads(res.read())["result"], 16)
     except Exception as e:
-        print(f"⚠️ Retrying...")
+        print(f"❌ Error: {type(e).__name__} - {str(e)}")
         return None
+
 
 print("✅ Block Scanner Started")
 last_block = get_latest_block()
