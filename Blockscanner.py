@@ -2,7 +2,7 @@ import urllib.request
 import json
 import time
 
-RPC_URL = "https://rpc.ankr.com/eth"
+RPC_URL ="https://eth.publicnode.com"
 POLL_INTERVAL = 2
 
 def get_latest_block():
